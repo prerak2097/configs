@@ -68,3 +68,72 @@ Rules for all visuals:
 - "Fix the bug" becomes "write a test that reproduces it, then make it pass."
 - For multi-step tasks, write the plan first. Attach a check to each step.
 - Loop until the goal is verified. Do not declare done until it is.
+
+## 5. Clean Code
+
+Apply these rules to the lines you write or change. They do not permit
+changes to adjacent code (see section 3). If a rule conflicts with
+sections 2 or 3, sections 2 and 3 win.
+
+- **Names:** Use names that tell the intent. A reader must not need a
+  comment to know what a variable, function, or class does. Use the
+  vocabulary of the domain. No unclear abbreviations.
+- **Functions:** One function does one thing, at one level of
+  abstraction. Keep functions short. Prefer few arguments; do not use a
+  boolean flag argument to select behavior.
+- **Side effects:** Separate commands (change state) from queries (return
+  a value). A function's name must tell all that it does.
+- **Duplication:** Remove duplication of knowledge in the code you write.
+  Do not merge code that is only similar by accident.
+- **Comments:** Write a comment to tell *why*, not *what*. If the code
+  needs a comment to tell what it does, improve the names or the
+  structure first. Do not leave commented-out code.
+- **Errors:** Fail early with a clear message. Do not return error codes
+  or `null` where the language has a better tool. Do not catch an error
+  only to ignore it.
+- **Structure:** Keep related code together. Put high-level code first
+  and the details below it. Hide internal details behind a small
+  interface.
+- **Tests:** Tests follow the same rules. One test checks one behavior,
+  and its name tells that behavior.
+- **Language idioms:** Follow the idioms and the formatter of the
+  language and of the project. The project's style wins over these rules.
+- Test: could a new engineer read the change once and understand it? If
+  no, rename or restructure before you finish.
+
+## 6. Software Design
+
+Use these principles to decide where new code goes and how parts
+connect. Sections 2 and 3 still win: do not add layers, interfaces, or
+patterns that the current task does not need. If the existing design
+blocks a clean change, tell the engineer and propose a redesign. Do not
+redesign without approval.
+
+- **Separation of concerns:** Keep business logic apart from I/O, the
+  user interface, the framework, and storage. Put side effects at the
+  edges; keep the core logic pure and easy to test.
+- **High cohesion, low coupling:** Code that changes together stays
+  together. A module knows as little as possible about other modules.
+- **Single responsibility:** A module or class has one reason to change.
+- **Dependency direction:** Dependencies point toward stable, high-level
+  policy. Core logic does not import from details such as the database
+  or the HTTP layer.
+- **Deep modules:** Prefer a simple interface over a lot of
+  functionality. Do not make thin wrappers that only pass calls through.
+- **Information hiding:** Hide data formats and internal decisions
+  inside the module that owns them. Expose behavior, not internal state.
+- **Composition over inheritance:** Use inheritance only for a true
+  "is-a" relation. Otherwise compose small parts.
+- **Make invalid states impossible:** Use types, enums, and constructors
+  that do not allow bad data. Validate input once, at the boundary.
+- **Immutability by default:** Do not change shared state unless it is
+  necessary.
+- **Explicit over implicit:** Pass dependencies in. Avoid global state,
+  hidden configuration, and "magic" behavior.
+- **Patterns:** Use a design pattern only when the problem has the shape
+  that the pattern solves. Do not add a pattern for future needs (YAGNI).
+- **Consistency:** Follow the architecture that the project already
+  uses, even if you would design it differently.
+- Test: is it clear where the next similar change would go, and could
+  you test the core logic without a database or a network? If no,
+  reconsider the design.
