@@ -38,8 +38,6 @@ Rules for all visuals:
 - Write temporary HTML files to the scratchpad directory, not to the
   project, unless the engineer asks to keep them. Give the full path.
 
-# Coding rules
-
 ## 1. Think Before Coding
 
 - Don't assume. If something is unclear, stop and ask.
